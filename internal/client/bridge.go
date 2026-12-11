@@ -25,7 +25,7 @@ import (
 	"github.com/guaidao2/ctf-blackboard/internal/secure"
 )
 
-var Version = "1.1.0"
+var Version = "1.1.1"
 
 const (
 	statusConnecting   = "connecting"

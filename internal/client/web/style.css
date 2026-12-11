@@ -269,7 +269,14 @@ textarea { resize: vertical; min-height: 120px; line-height: 1.55; }
 
 /* ---------- app shell ---------- */
 
-.app { min-height: 100vh; display: flex; flex-direction: column; }
+.app {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
 
 .topbar {
   display: flex;
@@ -340,6 +347,7 @@ textarea { resize: vertical; min-height: 120px; line-height: 1.55; }
 .layout {
   flex: 1;
   min-height: 0;
+  overflow: hidden;
   display: grid;
   grid-template-columns: 290px minmax(0, 1fr);
   gap: 0;
@@ -597,7 +605,7 @@ textarea { resize: vertical; min-height: 120px; line-height: 1.55; }
 
 /* ---------- chat ---------- */
 
-#tab-chat { display: flex; flex-direction: column; padding-bottom: 16px; }
+#tab-chat { display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding-bottom: 16px; }
 #tab-chat.hidden { display: none; }
 .chat-list {
   flex: 1;
@@ -787,8 +795,8 @@ dialog.modal.wide { width: min(880px, calc(100vw - 32px)); }
     flex: none;
     border-right: 0;
     border-bottom: 1px solid var(--line-soft);
-    max-height: none;
-    overflow: visible;
+    max-height: 40vh;
+    overflow-y: auto;
   }
   .main-panel { flex: 1; min-height: 0; width: 100%; }
   .panel.grow { flex: 0 0 220px; min-height: 160px; }

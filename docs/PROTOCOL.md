@@ -21,7 +21,7 @@
 ### 2.1 客户端 → 服务端
 
 ```json
-{"t":"hello","d":{"version":2,"nick":"alice","nonce":"<base64 32B>","client":"ctfbb-client/1.1.0"}}
+{"t":"hello","d":{"version":2,"nick":"alice","nonce":"<base64 32B>","client":"ctfbb-client/1.1.1"}}
 ```
 
 ### 2.2 服务端 → 客户端

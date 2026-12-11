@@ -575,8 +575,15 @@ function renderChat() {
     list.append(row);
   }
 
-  if (nearBottom || wasEmpty) list.scrollTop = list.scrollHeight;
+  if (nearBottom || wasEmpty) {
+    scrollChatToLatest();
+    requestAnimationFrame(scrollChatToLatest);
+  }
   updateChatBadge();
+}
+
+function scrollChatToLatest() {
+  els.chatList.scrollTop = els.chatList.scrollHeight;
 }
 
 function updateChatBadge() {
@@ -1260,10 +1267,12 @@ function setTab(name) {
     updateChatBadge();
     updateTitle();
     renderChat();
-    setTimeout(() => {
-      els.chatList.scrollTop = els.chatList.scrollHeight;
+    requestAnimationFrame(() => {
+      scrollChatToLatest();
       els.chatInput.focus();
-    }, 20);
+    });
+    // Layout may settle after the first frame (avatars/fonts); pin to latest again.
+    setTimeout(scrollChatToLatest, 100);
   } else if (name === "slots") {
     renderSlots();
   }
